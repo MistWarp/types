@@ -1,22 +1,12 @@
-# AGENTS.md
+# MistWarp types
 
-@mistwarp/types holds the TypeScript declarations for MistWarp's JavaScript engine packages (scratch-vm first) and the MistWarp API. scratch-gui type-checks against it. The engines themselves stay JavaScript.
+Match engine exports and API signatures used by scratch-gui. Read source first, use `unknown` over guesses and never use `any`. Update declarations alongside engine changes.
 
-## Rules
+- Reference each package folder from `index.d.ts`. Use ambient `declare module` and match the real export shape (`export =` for CommonJS).
+- Use event interfaces without index signatures. Unknown names and wrong payloads must fail.
+- For each change cover valid calls and `@ts-expect-error` rejections in `test/`. Run `npm run check` once for declarations and tests.
+- No em dashes or code comments except tool directives.
 
-- Declare only what consumers actually use, and declare it exactly. Read the engine source before writing a signature, and prefer `unknown` to a guess. Never use `any`.
-- Each package gets a folder (`scratch-vm/index.d.ts`) with an ambient `declare module '<name>'` that matches the package's real export shape (`export =` for CommonJS). `index.d.ts` references every folder.
-- Event maps are interfaces without index signatures, so unknown event names and wrong payloads are type errors.
-- Every declaration change comes with usage in `test/` that must compile, plus `// @ts-expect-error` lines for what must be rejected.
-- When an engine changes something declared here, update this repo in the same piece of work.
+## Pull requests
 
-## Checks
-
-`npm run check` runs `tsc` over the declarations and tests. CI runs it on every pull request.
-
-## Working here
-
-- The default branch is `main`. Open PRs with `gh pr create -R MistWarp/types --base main`.
-- No code comments apart from tool directives. No em dashes.
-- Never add `Co-Authored-By` or any AI or tool attribution to commits or PRs.
-- READMEs are overviews. Documentation goes in MistWarp/docs (https://mistwarp.org/docs/).
+Open against this fork with `gh pr create -R MistWarp/types --base main`. Keep commits and PRs free of tool attribution. Keep READMEs brief and put documentation in [MistWarp/docs](https://mistwarp.org/docs/).
